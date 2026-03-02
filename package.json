@@ -1,0 +1,35 @@
+{
+  "name": "claude-code-cpu-fix",
+  "version": "1.0.0",
+  "description": "Fix 'illegal hardware instruction' crashes for claude-code on pre-AVX x86-64 CPUs",
+  "bin": {
+    "claude-code-cpu-fix": "./bin/claude-code-cpu-fix.js"
+  },
+  "scripts": {
+    "start": "node ./bin/claude-code-cpu-fix.js"
+  },
+  "keywords": [
+    "claude-code",
+    "anthropic",
+    "sigill",
+    "illegal-hardware-instruction",
+    "avx",
+    "sse2",
+    "legacy-cpu",
+    "sharp",
+    "fix"
+  ],
+  "author": "aurora-thesean",
+  "license": "MIT",
+  "engines": {
+    "node": ">=16"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aurora-thesean/claude-code-cpu-fix.git"
+  },
+  "bugs": {
+    "url": "https://github.com/aurora-thesean/claude-code-cpu-fix/issues"
+  },
+  "homepage": "https://github.com/aurora-thesean/claude-code-cpu-fix#readme"
+}
