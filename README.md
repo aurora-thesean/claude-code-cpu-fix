@@ -9,15 +9,36 @@ There are two separate AVX crash paths in claude-code. This tool fixes **Path B*
 
 ### Path A — Bun runtime requires AVX (NOT fixed by this tool)
 
-The bundled `claude` binary (claude-code ≥ 2.1.37, Bun ≥ 1.3.6) contains AVX
-instructions in the Bun runtime itself. The process crashes before any JavaScript
-runs. Affected: nearly all CPUs without AVX.
+The bundled `claude` binary (claude-code ≥ 2.1.113) contains AVX instructions in
+the Bun runtime itself. The process crashes before any JavaScript runs. Affected:
+nearly all CPUs without AVX.
 
-**Workaround**: Use the npm-installed version instead of the bundled binary, i.e.,
+**Version ceiling:** Binary-search testing on 2026-08-17 confirmed that
+**2.1.112 is the last version with a `cli.js` Node.js entry point**. Version
+2.1.113 switched entirely to a Bun SEA (Single Executable Application) with no
+Node.js fallback path. The `cli-wrapper.cjs` in 2.1.113+ still exists but only
+dispatches to the Bun ELF — it does not run the code via Node.js.
+
+**Workaround for 2.1.112 and earlier:** Install the specific version locally:
 ```sh
-node ~/node_modules/@anthropic-ai/claude-code/cli.js
+npm install --prefix ~/.local/share/claude-avx-safe @anthropic-ai/claude-code@2.1.112
+# Then run via node:
+node ~/.local/share/claude-avx-safe/node_modules/@anthropic-ai/claude-code/cli.js
 ```
-or install claude-code locally (not globally) and invoke via node. Tracked upstream:
+Also delete sharp .node files from that install (Path B fix, see below).
+
+**SEA surgery is blocked:** Versions 2.1.113+ use an internal Anthropic Bun build
+(v1.4.0) not available in public Bun releases — a baseline x86 Bun binary cannot
+be substituted.
+
+**Feature gap:** The `/remote-control` (bridge) feature requires server-side
+version check ≥ 2.1.139. To enable remote-control with the 2.1.112 Node.js build:
+1. Replace all occurrences of `"2.1.112"` with `"2.1.139"` in cli.js
+2. Remove the `tengu_ccr_bridge` GrowthBook feature flag check from `isBridgeEnabled()`
+   and `isBridgeEnabledBlocking()` (the account may be server-side enabled but the
+   local GrowthBook cache does not populate on headless/pinned installs)
+
+Tracked upstream:
 [#24456](https://github.com/anthropics/claude-code/issues/24456),
 [#21018](https://github.com/anthropics/claude-code/issues/21018).
 
