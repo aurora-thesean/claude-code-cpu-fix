@@ -31,12 +31,16 @@ Also delete sharp .node files from that install (Path B fix, see below).
 (v1.4.0) not available in public Bun releases — a baseline x86 Bun binary cannot
 be substituted.
 
-**Feature gap:** The `/remote-control` (bridge) feature requires server-side
-version check ≥ 2.1.139. To enable remote-control with the 2.1.112 Node.js build:
+**Remote control (verified):** The `/remote-control` (bridge) feature requires a
+server-side version check ≥ 2.1.139. The 2.1.112 Node.js build works with these patches:
 1. Replace all occurrences of `"2.1.112"` with `"2.1.139"` in cli.js
 2. Remove the `tengu_ccr_bridge` GrowthBook feature flag check from `isBridgeEnabled()`
    and `isBridgeEnabledBlocking()` (the account may be server-side enabled but the
    local GrowthBook cache does not populate on headless/pinned installs)
+
+Verified on aurora (Athlon 2850e, 2026-12-22): `claude remote-control` run from a
+trusted workspace reports "Connected" and prints a claude.ai/code session URL.
+Running it from an untrusted directory fails with "Workspace not trusted".
 
 Tracked upstream:
 [#24456](https://github.com/anthropics/claude-code/issues/24456),
