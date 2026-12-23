@@ -41,8 +41,8 @@ server-side version check ≥ 2.1.139. The configuration below is the one used i
 On aurora (Athlon 2850e, 2026-12-22), with both patches applied, `claude remote-control`
 run from a trusted workspace printed "Connected" and a claude.ai/code session URL.
 The run was stopped by a 45-second timeout (exit 124). This is one observation on one
-host, not a repeated test. From an untrusted directory the same command fails with
-"Workspace not trusted".
+host, not a repeated test. From an untrusted directory the same command failed once
+with "Workspace not trusted".
 
 Tracked upstream:
 [#24456](https://github.com/anthropics/claude-code/issues/24456),
